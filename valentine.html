@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #ff9acb, #ff2f77);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: white;
+  padding: 16px;
+}
+
+/* MAIN */
+.container {
+  text-align: center;
+  animation: fadeIn 1s ease;
+  max-width: 420px;
+  width: 100%;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  font-size: clamp(26px, 6vw, 42px);
+  color: #fff0f5;
+  line-height: 1.25;
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+button {
+  font-size: 20px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #ff3366, #ff004c);
+  color: white;
+  animation: pulse 1.4s infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+#noBtn {
+  background: white;
+  color: #ff3366;
+  position: relative;
+}
+
+/* NO BUTTON EFFECTS */
+.no-glow { animation: glow 0.5s; }
+@keyframes glow {
+  0% { box-shadow: 0 0 0 rgba(255,0,76,0.6); }
+  50% { box-shadow: 0 0 20px rgba(255,0,76,0.9); }
+  100% { box-shadow: 0 0 0 rgba(255,0,76,0.6); }
+}
+
+.no-shake { animation: shake 0.3s; }
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+/* SCREENS */
+.screen {
+  display: none;
+  text-align: center;
+  animation: zoomIn 1s ease forwards;
+}
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 💖 IMAGE WITH GLOW + CINEMATIC ZOOM */
+.image-box {
+  width: min(340px, 85vw);
+  height: min(340px, 85vw);
+  border-radius: 32px;
+  overflow: hidden;
+  margin: 0 auto 26px;
+  position: relative;
+}
+
+.image-box::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 36px;
+  background: radial-gradient(circle, rgba(255,182,193,0.8), transparent 70%);
+  filter: blur(18px);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: slowZoom 8s ease forwards;
+}
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+/* ROSES */
+.bouquet {
+  width: min(240px, 75vw);
+  margin: 0 auto;
+  animation: sway 3s ease-in-out infinite;
+}
+@keyframes sway {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* FINAL */
+.final h2 {
+  font-size: clamp(36px, 9vw, 60px);
+}
+.final p {
+  font-size: clamp(20px, 5vw, 28px);
+  opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="ReelAudio-91095.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="main">
+  <h1>Natasha Meri Jaan 💖<br>Will you be my Valentine 💖</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<div class="screen" id="thanks">
+  <div class="image-box">
+    <img src="NAT.jpg" alt="Her Image">
+  </div>
+
+  <svg class="bouquet" viewBox="0 0 200 200">
+    <defs>
+      <radialGradient id="roseGrad">
+        <stop offset="0%" stop-color="#ff6b8a"/>
+        <stop offset="100%" stop-color="#b3003c"/>
+      </radialGradient>
+    </defs>
+    <g fill="url(#roseGrad)">
+      <circle cx="60" cy="80" r="22"/>
+      <circle cx="100" cy="70" r="24"/>
+      <circle cx="140" cy="85" r="22"/>
+      <circle cx="80" cy="110" r="22"/>
+      <circle cx="120" cy="115" r="22"/>
+    </g>
+  </svg>
+
+  <h2>Thank You 💕</h2>
+</div>
+
+<div class="screen final" id="final">
+  <h2>You made me sooo happyyyy. Mmmuahh</h2>
+  <p>Meri Natasha ❤️ (I love Usss)</p>
+  <p>DM me a Date & Time of your choice ❤️ </p>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+let musicStarted = false;
+
+document.addEventListener("click", () => {
+  if (!musicStarted) {
+    music.play().catch(()=>{});
+    musicStarted = true;
+  }
+},{ once:true });
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const main = document.getElementById("main");
+const thanks = document.getElementById("thanks");
+const final = document.getElementById("final");
+
+const texts = ["Acha soch lou 😌","Itna sakht dil? 😏","Dil hai tou Yes press ker dou 💔","Press yes or I'll make you say my name in Punjabi 😤","Bas yaar 😤", "Bohat ziddi hou aap meri jaan 😤", "Aur inkaar nahi bass 😤", "Itna pyara sa surprise hai tumhare liye if you press yes hehe"];
+let index = 0;
+
+noBtn.addEventListener("click", () => {
+  noBtn.innerText = texts[index++ % texts.length];
+  noBtn.classList.add("no-shake","no-glow");
+  setTimeout(() => noBtn.classList.remove("no-shake","no-glow"), 400);
+
+  const pad = 20;
+  const maxX = window.innerWidth - noBtn.offsetWidth - pad;
+  const maxY = window.innerHeight - noBtn.offsetHeight - pad;
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = Math.max(pad, Math.random() * maxX) + "px";
+  noBtn.style.top  = Math.max(pad + 80, Math.random() * maxY) + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  main.style.display = "none";
+  thanks.style.display = "block";
+  setTimeout(() => {
+    thanks.style.display = "none";
+    final.style.display = "block";
+  }, 5500);
+});
+</script>
+
+</body>
+</html>
